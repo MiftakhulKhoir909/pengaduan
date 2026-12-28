@@ -1,4 +1,4 @@
-import { Plus } from "lucide-react";
+﻿import { Plus } from "lucide-react";
 import ActionForm from "@/components/panel/ActionForm";
 import ManageToolbar from "@/components/panel/ManageToolbar";
 import Chip from "@/components/ui/Chip";
@@ -159,7 +159,7 @@ export default async function StaffSection({ sp }: { sp: { q?: string; status?: 
         <>
           <ul className="space-y-2.5 md:hidden">
             {rows.map((p) => (
-              <li key={p.id} className="rounded-card border border-line bg-surface p-3.5">
+              <li key={p.id} className="rounded-card border border-line bg-surface p-4">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <p className="font-medium">{p.full_name}</p>
@@ -172,9 +172,9 @@ export default async function StaffSection({ sp }: { sp: { q?: string; status?: 
                   {p.divisionName ? `, ${p.divisionName}` : ""}
                   {p.role === "petugas" ? `, ${p.activeTasks} tugas aktif` : ""}
                 </p>
-                <div className="mt-3 flex justify-end">
+                <div className="mt-4 flex justify-end border-t border-line pt-3">
                   {p.role === "petugas" ? (
-                    <Modal trigger="Ubah" title={`Ubah akun ${p.full_name}`}>
+                    <Modal className="w-full" trigger="Ubah" title={`Ubah akun ${p.full_name}`}>
                       <EditForms p={p} divisions={divisions} idp="m" />
                     </Modal>
                   ) : (
@@ -195,7 +195,7 @@ export default async function StaffSection({ sp }: { sp: { q?: string; status?: 
                   <SortHeader label="Divisi" link={links.divisi} />
                   <SortHeader label="Tugas aktif" link={links.tugas} />
                   <SortHeader label="Status" link={links.status} />
-                  <th scope="col" className="px-4 py-2.5 text-right font-medium">
+                  <th scope="col" className="px-4 py-3 text-right font-medium">
                     Aksi
                   </th>
                 </tr>

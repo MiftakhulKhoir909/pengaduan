@@ -29,7 +29,7 @@ export default function AdminTimeline({ events }: { events: AdminEvent[] }) {
           <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
             <p className="text-sm font-medium">{e.action}</p>
             {!e.is_public && (
-              <span className="rounded-full border border-line bg-canvas px-2 py-0.5 text-xs text-muted">
+              <span className="rounded-field border border-line bg-canvas px-2 py-0.5 text-xs text-muted">
                 {e.owner_visible ? "Terlihat pelapor" : "Internal"}
               </span>
             )}

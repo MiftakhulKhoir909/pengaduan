@@ -1,9 +1,13 @@
 @import "tailwindcss";
 @import "../styles/theme.css";
 
+/* Palet aktif: ganti satu baris di bawah untuk berpindah palet. */
+@import "../styles/palettes/biru-embun.css";
+/* @import "../styles/palettes/hijau-lembaga.css"; */
+
 @layer base {
   html {
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 5.5rem;
   }
   body {
     @apply bg-canvas font-sans text-ink antialiased;
@@ -12,7 +16,12 @@
   h2,
   h3,
   h4 {
-    @apply font-heading;
+    @apply font-heading font-semibold tracking-tight text-ink;
+    text-wrap: balance;
+  }
+  ::selection {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
   }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-primary;

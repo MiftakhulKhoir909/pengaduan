@@ -1,47 +1,35 @@
 /*
  * ============================================================
- *  SATU-SATUNYA FILE UNTUK MENGUBAH TAMPILAN (warna, font, sudut)
+ *  TOKEN BENTUK, FONT, BAYANGAN, DAN GERAK
  * ============================================================
- *  Semua komponen memakai nama token di bawah (bg-primary,
- *  text-ink, border-line, dst.), tidak ada kode warna lain di
- *  kode program. Ganti nilai di sini, seluruh situs ikut berubah.
+ *  Warna ada di src/styles/palettes/. Pilih palet aktif lewat
+ *  satu baris @import di src/app/globals.css:
+ *    - palettes/biru-embun.css     (default)
+ *    - palettes/hijau-lembaga.css
+ *    - palettes/marun-kearsipan.css
  *
- *  Palet aktif: Biru Embun.
+ *  Semua komponen memakai nama token di bawah dan token warna
+ *  (bg-primary, text-ink, border-line, dst.), tanpa kode warna
+ *  lain di kode program.
  */
 @theme {
-  /* Warna utama */
-  --color-primary: #3b6fb6;         /* tombol, link, ikon merek */
-  --color-primary-hover: #2f5a96;   /* tombol saat disorot */
-  --color-primary-tint: #eaf2fb;    /* latar section, menu aktif */
-  --color-accent: #f4a98a;          /* tombol "Ajukan Pengaduan" (teks di atasnya: ink) */
-  --color-on-primary: #ffffff;      /* teks di atas warna solid (tombol primary, badge Terlambat) */
-  --color-on-dark: #ffffff;         /* teks di atas permukaan gelap (hero, footer) */
+  /* Bentuk: sudut lebih tegas supaya terasa seperti buku administrasi */
+  --radius-card: 0.625rem;
+  --radius-field: 0.375rem;
 
-  /* Permukaan dan teks */
-  --color-canvas: #f8fafc;          /* latar halaman */
-  --color-surface: #ffffff;         /* kartu, tabel, navbar */
-  --color-ink: #1f2a37;             /* teks utama */
-  --color-muted: #64748b;           /* teks sekunder */
-  --color-line: #e2e8f0;            /* garis dan border */
+  /* Bayangan: netral dan tipis, kedalaman dari permukaan dan garis tipis */
+  --shadow-sm: 0 1px 2px 0 rgb(15 23 42 / 0.05);
+  --shadow-md: 0 2px 6px -1px rgb(15 23 42 / 0.07), 0 1px 2px -1px rgb(15 23 42 / 0.04);
+  --shadow-lg: 0 10px 22px -12px rgb(15 23 42 / 0.16);
+  --shadow-xl: 0 18px 40px -20px rgb(15 23 42 / 0.22);
+  --shadow-2xl: 0 28px 56px -28px rgb(15 23 42 / 0.3);
 
-  /* Warna status pengaduan */
-  --color-status-queue: #64748b;     /* Menunggu Verifikasi, Menunggu Penugasan */
-  --color-status-review: #0891b2;    /* Sedang Diverifikasi, Diterima */
-  --color-status-paused: #7c3aed;    /* Menunggu Musyawarah / Anggaran */
-  --color-status-progress: #d97706;  /* Sedang Dikerjakan */
-  --color-status-validate: #0f766e;  /* Menunggu Validasi */
-  --color-status-fix: #ea580c;       /* Perlu Perbaikan */
-  --color-status-done: #16a34a;      /* Selesai */
-  --color-status-rejected: #b91c1c;  /* Ditolak, pesan error */
-  --color-status-late: #dc2626;      /* Badge Terlambat */
-
-  /* Bentuk */
-  --radius-card: 0.75rem;
-  --radius-field: 0.5rem;
+  /* Gerak */
+  --ease-out-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 /* Font diambil dari next/font di src/app/layout.tsx */
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
 }

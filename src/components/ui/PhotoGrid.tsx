@@ -3,12 +3,12 @@ export default function PhotoGrid({ photos, label }: { photos: { path: string; u
     <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4">
       {photos.map((p, i) => (
         <li key={p.path}>
-          <a href={p.url} target="_blank" rel="noopener noreferrer">
+          <a href={p.url} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-field border border-line">
             <img
               src={p.url}
               alt={`${label} ${i + 1}`}
               loading="lazy"
-              className="aspect-square w-full rounded-field border border-line object-cover"
+              className="aspect-square w-full object-cover transition-opacity hover:opacity-90"
             />
           </a>
         </li>

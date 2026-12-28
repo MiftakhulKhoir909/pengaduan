@@ -25,7 +25,7 @@ export default function ManageToolbar({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-wrap items-stretch gap-2">
+    <div className="flex flex-col gap-2 md:flex-row md:flex-wrap md:items-stretch">
       <form method="get" className="flex min-w-0 flex-1 flex-wrap items-stretch gap-2">
         <input type="hidden" name="tab" value={tab} />
         {search && (
@@ -43,7 +43,7 @@ export default function ManageToolbar({
             />
             <button
               type="submit"
-              className="rounded-field bg-primary px-4 py-2 text-sm font-semibold text-on-primary hover:bg-primary-hover"
+              className="min-h-11 shrink-0 rounded-field bg-primary px-4 py-2 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-hover"
             >
               Cari
             </button>
@@ -61,7 +61,7 @@ export default function ManageToolbar({
         {/* Di layar lebar urutan lewat header kolom; dropdown ini tersembunyi tetapi tetap terkirim agar urutan tidak hilang. */}
         <AutoSubmitSelect name="urut" label="Urutkan" value={sort.value} options={sort.options} className="flex-1 md:hidden" />
       </form>
-      {action && <div className="flex items-center">{action}</div>}
+      {action && <div className="flex w-full items-center md:w-auto [&>button]:w-full md:[&>button]:w-auto">{action}</div>}
     </div>
   );
 }

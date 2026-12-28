@@ -20,7 +20,7 @@ export default function AdminComplaintTable({ rows, empty, sort }: { rows: Row[]
     sort?.[key] ? (
       <SortHeader label={label} link={sort[key]} />
     ) : (
-      <th scope="col" className="px-4 py-2.5 font-medium">
+      <th scope="col" className="px-4 py-3 font-medium">
         {label}
       </th>
     );
@@ -28,16 +28,16 @@ export default function AdminComplaintTable({ rows, empty, sort }: { rows: Row[]
     <>
       <ul className="space-y-2.5 md:hidden">
         {rows.map((r) => (
-          <li key={r.id} className="rounded-card border border-line bg-surface p-3.5">
+          <li key={r.id} className="rounded-card border border-line bg-surface p-4">
             <div className="flex items-center justify-between gap-2 text-xs text-muted">
               <span className="font-mono">{r.public_ref}</span>
               <span>{formatDateShort(r.created_at)}</span>
             </div>
-            <p className="mt-1 line-clamp-2 font-medium">{r.title}</p>
+            <p className="mt-1.5 line-clamp-2 font-medium">{r.title}</p>
             <p className="mt-0.5 text-sm text-muted">
               {categoryName(r.category)} · {r.reporter_name}
             </p>
-            <div className="mt-3 flex items-center justify-between gap-2">
+            <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2">
               <StatusBadge status={r.status as ComplaintStatus} late={late(r)} />
               <DetailButton href={`/panel/admin/pengaduan/${r.id}`} />
             </div>
@@ -54,12 +54,12 @@ export default function AdminComplaintTable({ rows, empty, sort }: { rows: Row[]
               {th("pelapor", "Pelapor")}
               {th("masuk", "Masuk")}
               {th("status", "Status")}
-              <th className="px-4 py-2.5 text-right font-medium">Aksi</th>
+              <th className="px-4 py-3 text-right font-medium">Aksi</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-line">
             {rows.map((r) => (
-              <tr key={r.id}>
+              <tr key={r.id} className="transition-colors hover:bg-canvas/60">
                 <td className="whitespace-nowrap px-4 py-3 font-mono text-xs">{r.public_ref}</td>
                 <td className="max-w-xs px-4 py-3">
                   <span className="line-clamp-2 font-medium">{r.title}</span>

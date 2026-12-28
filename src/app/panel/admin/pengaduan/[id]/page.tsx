@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Phone } from "lucide-react";
 import ActionForm from "@/components/panel/ActionForm";
@@ -415,7 +415,10 @@ export default async function AdminComplaintDetail({ params }: { params: Promise
 
   return (
     <div className="space-y-4">
-      <Link href="/panel/admin/pengaduan" className="inline-flex items-center gap-1.5 text-sm font-medium text-primary-hover hover:underline">
+      <Link
+        href="/panel/admin/pengaduan"
+        className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-primary-hover hover:underline"
+      >
         <ArrowLeft className="size-4" aria-hidden="true" />
         Daftar pengaduan
       </Link>
@@ -425,7 +428,7 @@ export default async function AdminComplaintDetail({ params }: { params: Promise
           <span className="font-mono text-sm text-muted">{c.public_ref}</span>
           <StatusBadge status={status} late={late} />
         </div>
-        <h1 className="text-xl font-extrabold tracking-tight md:text-2xl">{c.title}</h1>
+        <h1 className="text-xl font-bold tracking-tight md:text-2xl">{c.title}</h1>
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
           <span>{categoryName(c.category)}</span>
           <span aria-hidden="true">·</span>
@@ -437,7 +440,7 @@ export default async function AdminComplaintDetail({ params }: { params: Promise
             </>
           )}
           {!c.is_public && (
-            <span className="rounded-full border border-line px-2 py-0.5 text-xs">Disembunyikan dari daftar publik</span>
+            <span className="rounded-field border border-line bg-surface px-2 py-0.5 text-xs">Disembunyikan dari daftar publik</span>
           )}
         </p>
       </header>

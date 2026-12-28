@@ -20,7 +20,7 @@ export default function CopyButton({ value, label = "Salin kode" }: { value: str
     <button
       type="button"
       onClick={copy}
-      className="inline-flex items-center gap-2 rounded-field border border-line bg-surface px-3 py-2 text-sm font-medium hover:bg-primary-tint"
+      className="inline-flex min-h-11 items-center gap-2 rounded-field border border-line bg-surface px-3.5 py-2 text-sm font-medium transition-colors hover:bg-canvas"
     >
       {copied ? <Check className="size-4" aria-hidden="true" /> : <Copy className="size-4" aria-hidden="true" />}
       <span aria-live="polite">{copied ? "Tersalin" : label}</span>

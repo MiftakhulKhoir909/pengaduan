@@ -1,4 +1,4 @@
-import { Plus } from "lucide-react";
+﻿import { Plus } from "lucide-react";
 import ActionForm from "@/components/panel/ActionForm";
 import ManageToolbar from "@/components/panel/ManageToolbar";
 import EmptyState from "@/components/ui/EmptyState";
@@ -102,12 +102,12 @@ export default async function HolidaySection({ sp }: { sp: { tahun?: string; uru
         <>
           <ul className="space-y-2.5 md:hidden">
             {rows.map((h) => (
-              <li key={h.date} className="rounded-card border border-line bg-surface p-3.5">
+              <li key={h.date} className="rounded-card border border-line bg-surface p-4">
                 <p className="font-medium">{h.name}</p>
                 <p className="mt-0.5 text-sm text-muted">
                   {dayName(h.date)}, {formatDate(h.date)}
                 </p>
-                <div className="mt-3 flex justify-end">
+                <div className="mt-4 flex justify-end border-t border-line pt-3 [&_button]:w-full">
                   <DeleteForm h={h} />
                 </div>
               </li>
@@ -119,11 +119,11 @@ export default async function HolidaySection({ sp }: { sp: { tahun?: string; uru
               <thead className="border-b border-line bg-canvas text-muted">
                 <tr>
                   <SortHeader label="Tanggal" link={links.tanggal} />
-                  <th scope="col" className="px-4 py-2.5 font-medium">
+                  <th scope="col" className="px-4 py-3 font-medium">
                     Hari
                   </th>
                   <SortHeader label="Nama hari libur" link={links.nama} />
-                  <th scope="col" className="px-4 py-2.5 text-right font-medium">
+                  <th scope="col" className="px-4 py-3 text-right font-medium">
                     Aksi
                   </th>
                 </tr>

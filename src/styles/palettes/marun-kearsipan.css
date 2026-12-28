@@ -1,0 +1,32 @@
+/*
+ * Palet Marun Kearsipan ("Buku Layanan Desa").
+ * Kertas gading, tinta cokelat gelap, marun arsip sebagai warna utama,
+ * dan emas tua sebagai aksen. Terasa seperti buku register dan sampul arsip desa.
+ */
+@theme {
+  /* Warna utama */
+  --color-primary: #7e2f3c;
+  --color-primary-hover: #61222d;
+  --color-primary-tint: #f7e9ea;
+  --color-accent: #c58b3d;
+  --color-on-primary: #fffdfa;
+  --color-on-dark: #fbf7f4;
+
+  /* Permukaan dan teks */
+  --color-canvas: #f6f2ee;
+  --color-surface: #fffdfa;
+  --color-ink: #2b2120;
+  --color-muted: #6b5b58;
+  --color-line: #e5d8d0;
+
+  /* Warna status pengaduan */
+  --color-status-queue: #625b5c;
+  --color-status-review: #0e7490;
+  --color-status-paused: #6d4aa8;
+  --color-status-progress: #b45309;
+  --color-status-validate: #0f766e;
+  --color-status-fix: #c2410c;
+  --color-status-done: #15803d;
+  --color-status-rejected: #b91c1c;
+  --color-status-late: #c81e1e;
+}

@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { AlertTriangle } from "lucide-react";
 import TaskTable from "@/components/panel/TaskTable";
 import { requireRole } from "@/lib/auth";
@@ -25,10 +25,10 @@ export default async function PetugasDashboard() {
   const latest = (o.latest as any[]).filter((r) => !seen.has(r.id));
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <header>
-        <h1 className="text-xl font-extrabold tracking-tight md:text-2xl">Halo, {profile.full_name}</h1>
-        <p className="mt-0.5 text-sm text-muted">Ringkasan tugas yang ditugaskan kepadamu.</p>
+        <h1 className="text-xl font-bold md:text-2xl">Halo, {profile.full_name}</h1>
+        <p className="mt-1 text-sm text-muted">Ringkasan tugas yang ditugaskan kepadamu.</p>
       </header>
 
       <ul className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
@@ -36,10 +36,12 @@ export default async function PetugasDashboard() {
           <li key={t.label}>
             <Link
               href={t.href}
-              className="block rounded-card border border-line bg-surface p-3.5 transition hover:border-primary/40 hover:bg-primary-tint/50"
+              className="block rounded-card border border-line bg-surface p-4 transition-colors hover:border-primary/50"
             >
               <span className="block text-xs text-muted">{t.label}</span>
-              <span className="mt-0.5 block font-heading text-2xl font-bold">{t.value.toLocaleString("id-ID")}</span>
+              <span className="mt-1 block font-heading text-2xl font-bold tabular-nums md:text-3xl">
+                {t.value.toLocaleString("id-ID")}
+              </span>
             </Link>
           </li>
         ))}
@@ -58,7 +60,10 @@ export default async function PetugasDashboard() {
       <section>
         <div className="mb-2.5 flex items-center justify-between">
           <h2 className="text-base font-bold">Tugas terbaru</h2>
-          <Link href="/panel/petugas/tugas" className="text-sm font-medium text-primary-hover hover:underline">
+          <Link
+            href="/panel/petugas/tugas"
+            className="inline-flex min-h-11 items-center text-sm font-medium text-primary-hover hover:underline"
+          >
             Lihat semua
           </Link>
         </div>

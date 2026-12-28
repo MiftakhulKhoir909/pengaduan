@@ -24,10 +24,11 @@ export const siteConfig = {
 
     /**
      * Gambar latar hero. Simpan file di folder  public/images/  lalu tulis jalurnya,
-     * contoh: "/images/hero.jpg". Kosongkan ("") untuk memakai latar gradasi warna tema.
+     * contoh: "/images/hero.jpg". Kosongkan ("") untuk memakai latar warna primer tema.
      * Saran: foto landscape, lebar minimal 1600px, ukuran di bawah 400 KB.
+     * Default: ilustrasi lanskap desa "/images/hero-desa.svg" (bisa diganti foto asli).
      */
-    image: "",
+    image: "/images/hero-desa.svg",
   },
 
   // ---------------------------------------------------------------- PROFIL

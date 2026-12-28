@@ -1,4 +1,4 @@
-import { Plus } from "lucide-react";
+﻿import { Plus } from "lucide-react";
 import ActionForm from "@/components/panel/ActionForm";
 import ManageToolbar from "@/components/panel/ManageToolbar";
 import EmptyState from "@/components/ui/EmptyState";
@@ -90,13 +90,13 @@ export default async function DivisionSection({ sp }: { sp: { urut?: string } })
         <>
           <ul className="space-y-2.5 md:hidden">
             {rows.map((d) => (
-              <li key={d.id} className="rounded-card border border-line bg-surface p-3.5">
+              <li key={d.id} className="rounded-card border border-line bg-surface p-4">
                 <p className="font-medium">{d.name}</p>
                 <p className="mt-0.5 text-sm text-muted">
                   {d.staff} petugas, {d.complaints} pengaduan
                 </p>
-                <div className="mt-3 flex justify-end">
-                  <Modal trigger="Ubah" title={`Ubah divisi ${d.name}`}>
+                <div className="mt-4 flex justify-end border-t border-line pt-3">
+                  <Modal className="w-full" trigger="Ubah" title={`Ubah divisi ${d.name}`}>
                     <EditForms d={d} idp="m" />
                   </Modal>
                 </div>
@@ -111,7 +111,7 @@ export default async function DivisionSection({ sp }: { sp: { urut?: string } })
                   <SortHeader label="Nama divisi" link={links.nama} />
                   <SortHeader label="Petugas" link={links.petugas} />
                   <SortHeader label="Pengaduan" link={links.pengaduan} />
-                  <th scope="col" className="px-4 py-2.5 text-right font-medium">
+                  <th scope="col" className="px-4 py-3 text-right font-medium">
                     Aksi
                   </th>
                 </tr>

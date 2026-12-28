@@ -1,4 +1,4 @@
-import TaskTable from "@/components/panel/TaskTable";
+﻿import TaskTable from "@/components/panel/TaskTable";
 import AutoSubmitSelect from "@/components/ui/AutoSubmitSelect";
 import { PETUGAS_SORT_KEYS, listTasks } from "@/lib/data/petugas";
 import { buildSortLinks, parseSort, sortValue } from "@/lib/sort";
@@ -32,8 +32,8 @@ export default async function TugasSaya({
   return (
     <div className="space-y-4">
       <header>
-        <h1 className="text-xl font-extrabold tracking-tight md:text-2xl">Tugas saya</h1>
-        <p className="mt-0.5 text-sm text-muted">
+        <h1 className="text-xl font-bold md:text-2xl">Tugas saya</h1>
+        <p className="mt-1 text-sm text-muted">
           {rows.length} tugas{tab.key === "semua" ? "" : ` dengan status ${tab.label.toLowerCase()}`}.
         </p>
       </header>

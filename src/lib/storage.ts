@@ -8,9 +8,7 @@ export async function signPaths(paths: string[], ttlSeconds = 600): Promise<Sign
   const unique = [...new Set(paths.filter(Boolean))];
   if (unique.length === 0) return [];
   const { data } = await createAdminClient().storage.from("bukti-pengaduan").createSignedUrls(unique, ttlSeconds);
-  return (data ?? [])
-    .filter((x: { signedUrl?: string }) => !!x.signedUrl)
-    .map((x: { path?: string; signedUrl: string }) => ({ path: x.path ?? "", url: x.signedUrl }));
+  return (data ?? []).flatMap((x) => (x.signedUrl ? [{ path: x.path ?? "", url: x.signedUrl }] : []));
 }
 
 /** Menempelkan foto bertanda tangan ke tiap aktivitas (dari kolom photo_paths). */

@@ -5,7 +5,7 @@ export default function DetailButton({ href, label = "Detail" }: { href: string;
   return (
     <Link
       href={href}
-      className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-field border border-primary/25 bg-primary-tint px-3 py-1.5 text-xs font-semibold text-primary-hover transition hover:bg-primary hover:text-on-primary"
+      className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-field border border-line bg-surface px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:border-primary/50 hover:bg-primary-tint md:min-h-9 md:py-1.5"
     >
       {label}
       <ArrowRight className="size-3.5" aria-hidden="true" />

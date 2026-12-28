@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, MapPin } from "lucide-react";
 import ActionForm from "@/components/panel/ActionForm";
@@ -51,7 +51,7 @@ export default async function TugasDetail({ params }: { params: Promise<{ id: st
           href={mapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-3 inline-flex items-center gap-1.5 rounded-field border border-primary/25 bg-primary-tint px-3 py-1.5 text-xs font-semibold text-primary-hover hover:bg-primary hover:text-on-primary"
+          className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-field border border-primary/25 bg-primary-tint px-3.5 py-2 text-xs font-semibold text-primary-hover transition-colors hover:border-primary hover:bg-primary hover:text-on-primary"
         >
           <MapPin className="size-3.5" aria-hidden="true" />
           Buka di peta
@@ -130,8 +130,11 @@ export default async function TugasDetail({ params }: { params: Promise<{ id: st
   );
 
   return (
-    <div className="space-y-4">
-      <Link href="/panel/petugas/tugas" className="inline-flex items-center gap-1.5 text-sm font-medium text-primary-hover hover:underline">
+    <div className={`space-y-4 ${canStart || status === "sedang_dikerjakan" ? "pb-20 md:pb-0" : ""}`}>
+      <Link
+        href="/panel/petugas/tugas"
+        className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-primary-hover hover:underline"
+      >
         <ArrowLeft className="size-4" aria-hidden="true" />
         Tugas saya
       </Link>
@@ -141,7 +144,7 @@ export default async function TugasDetail({ params }: { params: Promise<{ id: st
           <span className="font-mono text-sm text-muted">{t.public_ref}</span>
           <StatusBadge status={status} late={isLate({ status, due_date: t.due_date })} />
         </div>
-        <h1 className="text-xl font-extrabold tracking-tight md:text-2xl">{t.title}</h1>
+        <h1 className="text-xl font-bold tracking-tight md:text-2xl">{t.title}</h1>
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
           <span>{t.category_name}</span>
           {t.due_date && status !== "selesai" && (
@@ -233,7 +236,7 @@ export default async function TugasDetail({ params }: { params: Promise<{ id: st
         <MobileActionBar>
           <a
             href="#aksi"
-            className="flex w-full items-center justify-center rounded-field bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary hover:bg-primary-hover"
+            className="flex min-h-12 w-full items-center justify-center rounded-field bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-hover"
           >
             Catat progres atau kirim hasil
           </a>

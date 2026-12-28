@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { AlertTriangle } from "lucide-react";
 import AdminComplaintTable from "@/components/panel/AdminComplaintTable";
 import BarList from "@/components/ui/BarList";
@@ -31,10 +31,10 @@ export default async function AdminDashboard() {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <header>
-        <h1 className="text-xl font-extrabold tracking-tight md:text-2xl">Dashboard</h1>
-        <p className="mt-0.5 text-sm text-muted">Ringkasan pengaduan yang perlu perhatian.</p>
+        <h1 className="text-xl font-bold md:text-2xl">Dashboard</h1>
+        <p className="mt-1 text-sm text-muted">Ringkasan pengaduan yang perlu perhatian.</p>
       </header>
 
       <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
@@ -42,10 +42,12 @@ export default async function AdminDashboard() {
           <li key={i.label} className="last:col-span-2 sm:last:col-span-1">
             <Link
               href={i.href}
-              className="block rounded-card border border-line bg-surface p-3.5 transition hover:border-primary/40 hover:bg-primary-tint/50"
+              className="block rounded-card border border-line bg-surface p-4 transition-colors hover:border-primary/50"
             >
               <span className="block text-xs text-muted">{i.label}</span>
-              <span className="mt-0.5 block font-heading text-2xl font-bold">{i.value.toLocaleString("id-ID")}</span>
+              <span className="mt-1 block font-heading text-2xl font-bold tabular-nums md:text-3xl">
+                {i.value.toLocaleString("id-ID")}
+              </span>
             </Link>
           </li>
         ))}
@@ -64,7 +66,10 @@ export default async function AdminDashboard() {
       <section>
         <div className="mb-2.5 flex items-center justify-between">
           <h2 className="text-base font-bold">Pengaduan terbaru</h2>
-          <Link href="/panel/admin/pengaduan" className="text-sm font-medium text-primary-hover hover:underline">
+          <Link
+            href="/panel/admin/pengaduan"
+            className="inline-flex min-h-11 items-center text-sm font-medium text-primary-hover hover:underline"
+          >
             Lihat semua
           </Link>
         </div>
@@ -72,12 +77,12 @@ export default async function AdminDashboard() {
       </section>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <section className="rounded-card border border-line bg-surface p-4">
-          <h2 className="mb-3 text-base font-bold">Pengaduan masuk, 6 bulan terakhir</h2>
+        <section className="rounded-card border border-line bg-surface p-5">
+          <h2 className="mb-4 text-base font-bold">Pengaduan masuk, 6 bulan terakhir</h2>
           <BarList items={monthly.map((m) => ({ label: m.label, value: m.value }))} />
         </section>
 
-        <section className="rounded-card border border-line bg-surface p-4">
+        <section className="rounded-card border border-line bg-surface p-5">
           <h2 className="mb-2 text-base font-bold">Aktivitas terbaru</h2>
           {activity.length === 0 ? (
             <p className="text-sm text-muted">Belum ada aktivitas.</p>
@@ -100,7 +105,7 @@ export default async function AdminDashboard() {
                       )}
                     </p>
                     <p className="text-xs text-muted">
-                      {a.actor_label} · {formatDateTime(a.created_at)}
+                      {a.actor_label} Â· {formatDateTime(a.created_at)}
                     </p>
                   </li>
                 );

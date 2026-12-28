@@ -10,7 +10,7 @@ export default function TrackForm({
 }) {
   const button =
     tone === "onDark"
-      ? "bg-surface text-primary-hover hover:bg-primary-tint"
+      ? "bg-surface text-ink hover:bg-primary-tint"
       : "bg-primary text-on-primary hover:bg-primary-hover";
   return (
     <form action="/lacak" method="get" className="flex w-full flex-col gap-2 sm:flex-row">
@@ -25,11 +25,11 @@ export default function TrackForm({
         autoComplete="off"
         spellCheck={false}
         placeholder="TKT-XXXX-XXXX-XXXX"
-        className="w-full rounded-field border border-line bg-surface px-3 py-2.5 font-mono text-sm uppercase placeholder:normal-case placeholder:text-muted/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
+        className="min-h-12 w-full min-w-0 rounded-field border border-line bg-surface px-3.5 py-2.5 font-mono text-sm uppercase text-ink placeholder:font-sans placeholder:normal-case placeholder:text-muted/70 transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25"
       />
       <button
         type="submit"
-        className={`inline-flex shrink-0 items-center justify-center gap-2 rounded-field px-4 py-2.5 text-sm font-semibold ${button}`}
+        className={`inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-field px-4 py-2.5 text-sm font-semibold transition-colors ${button}`}
       >
         <Search className="size-4" aria-hidden="true" />
         Lacak laporan

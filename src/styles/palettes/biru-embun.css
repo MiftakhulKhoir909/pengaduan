@@ -1,0 +1,32 @@
+/*
+ * Palet Biru Embun (default).
+ * Kanvas kertas dingin, tinta biru-arang, satu biru utama yang tenang,
+ * dan aksen persik hanya untuk penanda penting.
+ */
+@theme {
+  /* Warna utama */
+  --color-primary: #2d5f9e;
+  --color-primary-hover: #234b7f;
+  --color-primary-tint: #e7eff8;
+  --color-accent: #e8a379;
+  --color-on-primary: #ffffff;
+  --color-on-dark: #f7fafc;
+
+  /* Permukaan dan teks */
+  --color-canvas: #f4f6f9;
+  --color-surface: #ffffff;
+  --color-ink: #172230;
+  --color-muted: #58677a;
+  --color-line: #d7e0ea;
+
+  /* Warna status pengaduan */
+  --color-status-queue: #5c6b7a;
+  --color-status-review: #0e7490;
+  --color-status-paused: #6d4aa8;
+  --color-status-progress: #b45309;
+  --color-status-validate: #0f766e;
+  --color-status-fix: #c2410c;
+  --color-status-done: #15803d;
+  --color-status-rejected: #b91c1c;
+  --color-status-late: #c81e1e;
+}

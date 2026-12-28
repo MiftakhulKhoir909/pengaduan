@@ -1,5 +1,5 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+﻿import Link from "next/link";
+import { ArrowRight, Ticket } from "lucide-react";
 import TrackForm from "@/components/public/TrackForm";
 import { siteConfig } from "@/config/site";
 
@@ -8,82 +8,95 @@ export default function Hero() {
   const split = layout === "split";
 
   return (
-    <section className="relative isolate overflow-hidden bg-primary text-on-dark">
-      {/* Latar: gambar (bila ada) + lapisan gradasi agar teks tetap terbaca */}
+    <section className="relative isolate overflow-hidden bg-ink text-on-dark">
       {image ? (
         <>
-          <img src={image} alt="" aria-hidden="true" className="absolute inset-0 -z-20 size-full object-cover" />
-          <div className="absolute inset-0 -z-10 bg-linear-to-br from-ink/85 via-primary-hover/75 to-primary/60" />
+          <img
+            src={image}
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 -z-20 size-full object-cover object-[70%_center]"
+          />
+          {/* Lapisan gelap agar teks terbaca: kuat di HP, memudar ke kanan di layar lebar */}
+          <div className="absolute inset-0 -z-10 bg-ink/75 lg:hidden" aria-hidden="true" />
+          <div
+            className="absolute inset-0 -z-10 hidden bg-linear-to-r from-ink via-ink/90 to-ink/15 lg:block"
+            aria-hidden="true"
+          />
         </>
       ) : (
-        <div className="absolute inset-0 -z-10 bg-linear-to-br from-primary via-primary-hover to-ink" />
+        <div className="absolute inset-0 -z-10 bg-primary" aria-hidden="true" />
       )}
-      <div
-        className="pointer-events-none absolute -right-24 -top-24 -z-10 size-72 rounded-full bg-on-dark/10 blur-3xl"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -bottom-32 -left-20 -z-10 size-72 rounded-full bg-primary-tint/15 blur-3xl"
-        aria-hidden="true"
-      />
 
       <div
-        className={`mx-auto max-w-6xl px-4 pb-24 pt-10 md:pb-28 md:pt-14 ${
-          split ? "grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:gap-10" : "text-center"
+        className={`mx-auto max-w-6xl px-4 pb-9 pt-9 md:pt-12 ${
+          split
+            ? "grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-10 lg:pb-12 lg:pt-14"
+            : "pb-16 pt-16 md:pb-20 md:pt-24"
         }`}
       >
-        <div className={split ? "" : "mx-auto max-w-3xl"}>
-          <h1 className="text-balance text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-[2.6rem]">
-            Ada yang perlu diperbaiki di {siteConfig.name}? Laporkan, lalu pantau sampai selesai.
+        <div className={split ? "max-w-2xl" : "mx-auto max-w-3xl text-center"}>
+          <p
+            className={`flex items-center gap-2.5 text-sm font-medium text-on-dark/80 ${
+              split ? "" : "justify-center"
+            }`}
+          >
+            <span className="h-px w-7 bg-on-dark/50" aria-hidden="true" />
+            Situs resmi {siteConfig.name}
+          </p>
+          <h1 className="mt-3 text-balance font-heading text-[1.75rem] font-bold leading-[1.12] text-on-dark sm:text-[2.15rem] lg:text-[2.65rem]">
+            Ada yang perlu diperbaiki di desa? Laporkan, lalu pantau sampai selesai.
           </h1>
-          <p className={`mt-3 max-w-xl text-base text-on-dark/85 md:text-lg ${split ? "" : "mx-auto"}`}>
+          <p
+            className={`mt-3 max-w-xl text-sm leading-relaxed text-on-dark/80 md:text-base ${
+              split ? "" : "mx-auto"
+            }`}
+          >
             Tidak perlu akun. Setelah laporan terkirim, kamu mendapat kode tiket untuk melihat perkembangannya
             kapan saja.
           </p>
 
-          <div className={`mt-6 flex flex-wrap gap-3 ${split ? "" : "justify-center"}`}>
+          <div className={`mt-5 flex flex-col gap-3 sm:flex-row sm:items-center ${split ? "" : "sm:justify-center"}`}>
             <Link
               href="/pengaduan"
-              className="inline-flex items-center gap-2 rounded-field bg-surface px-5 py-3 text-sm font-semibold text-primary-hover shadow-lg shadow-ink/20 hover:bg-primary-tint"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-field bg-surface px-5 py-3 text-sm font-semibold text-ink transition-colors hover:bg-primary-tint"
             >
               Ajukan pengaduan
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
             <Link
               href="/laporan"
-              className="inline-flex items-center rounded-field border border-on-dark/40 px-5 py-3 text-sm font-semibold hover:bg-on-dark/10"
+              className="inline-flex min-h-12 items-center justify-center rounded-field border border-on-dark/35 px-5 py-3 text-sm font-semibold text-on-dark transition-colors hover:bg-on-dark/10"
             >
               Lihat laporan publik
             </Link>
           </div>
-
-          {!split && (
-            <div className="mx-auto mt-7 max-w-md text-left">
-              <p className="mb-2 text-center text-sm font-medium text-on-dark/85">Sudah punya kode tiket?</p>
-              <TrackForm tone="onDark" />
-            </div>
-          )}
         </div>
 
-        {split && (
-          <div className="rounded-3xl bg-surface p-5 text-ink shadow-2xl shadow-ink/30 ring-1 ring-ink/10 md:p-6">
-            <h2 className="text-lg font-bold">Lacak laporanmu</h2>
-            <p className="mt-1 mb-4 text-sm text-muted">
-              Masukkan kode tiket yang kamu terima setelah mengirim pengaduan.
-            </p>
-            <TrackForm />
+        {split ? (
+          <aside className="w-full max-w-md rounded-card border border-line bg-surface p-4 text-ink shadow-xl md:p-5 lg:justify-self-end">
+            <div className="flex items-start justify-between gap-3 border-b border-dashed border-line pb-3">
+              <div>
+                <p className="text-xs font-medium text-muted">Lacak laporan</p>
+                <h2 className="mt-0.5 text-lg font-bold text-ink">Pantau sampai selesai</h2>
+              </div>
+              <span className="grid size-10 shrink-0 place-items-center rounded-field bg-primary-tint text-primary-hover">
+                <Ticket className="size-5" aria-hidden="true" />
+              </span>
+            </div>
+            <p className="mt-3 text-sm text-muted">Masukkan kode tiket yang kamu terima setelah mengirim pengaduan.</p>
+            <div className="mt-2.5">
+              <TrackForm />
+            </div>
+            <p className="mt-2.5 text-xs text-muted">Kode berbentuk TKT-XXXX-XXXX-XXXX.</p>
+          </aside>
+        ) : (
+          <div className="mx-auto mt-8 max-w-md text-left">
+            <p className="mb-2 text-sm font-medium text-on-dark/85">Sudah punya kode tiket?</p>
+            <TrackForm tone="onDark" />
           </div>
         )}
       </div>
-
-      <svg
-        className="absolute inset-x-0 bottom-0 h-8 w-full fill-canvas md:h-12"
-        viewBox="0 0 1440 64"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <path d="M0 36 C240 84 480 4 720 28 C960 52 1200 76 1440 28 V64 H0 Z" />
-      </svg>
     </section>
   );
 }

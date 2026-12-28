@@ -16,8 +16,8 @@ export default function PublicPhotoPicker({ candidates }: { candidates: Candidat
         {candidates.map((c) => (
           <li key={c.path}>
             <label className="block cursor-pointer">
-              <span className="relative block">
-                <img src={c.url} alt="Foto dari petugas" loading="lazy" className="aspect-square w-full rounded-field border border-line object-cover" />
+              <span className="relative block overflow-hidden rounded-field border border-line">
+                <img src={c.url} alt="Foto dari petugas" loading="lazy" className="aspect-square w-full object-cover" />
                 <input
                   type="checkbox"
                   name="public_photos"

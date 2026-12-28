@@ -11,9 +11,9 @@ type Category = { id: string; name: string };
 const initial: FormState = { status: "idle" };
 
 const inputClass =
-  "w-full rounded-field border border-line bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 aria-[invalid=true]:border-status-rejected";
+  "min-h-11 w-full rounded-field border border-line bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/70 transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25 aria-[invalid=true]:border-status-rejected";
 
-const card = "rounded-card border border-line bg-surface p-5";
+const card = "rounded-card border border-line bg-surface p-5 md:p-6";
 
 function Field({
   id,
@@ -29,8 +29,8 @@ function Field({
   children: React.ReactNode;
 }) {
   return (
-    <div className="space-y-1">
-      <label htmlFor={id} className="block text-sm font-medium">
+    <div className="space-y-1.5">
+      <label htmlFor={id} className="block text-sm font-medium text-ink">
         {label}
       </label>
       {children}
@@ -40,7 +40,7 @@ function Field({
         </p>
       ) : (
         hint && (
-          <p id={`${id}-hint`} className="text-xs text-muted">
+          <p id={`${id}-hint`} className="text-xs leading-relaxed text-muted">
             {hint}
           </p>
         )
@@ -54,38 +54,45 @@ export default function ComplaintForm({ categories }: { categories: Category[] }
 
   if (state.status === "success") {
     return (
-      <section aria-live="polite" className={`${card} mx-auto max-w-xl md:p-6`}>
-        <div className="flex items-center gap-2">
-          <CheckCircle2 className="size-5 text-status-done" aria-hidden="true" />
-          <h2 className="text-lg font-bold">Pengaduan terkirim</h2>
+      <section aria-live="polite" className="mx-auto max-w-xl overflow-hidden rounded-card border border-line bg-surface">
+        <div className="border-b border-line bg-canvas px-5 py-4 md:px-6">
+          <p className="text-xs font-medium text-muted">Tanda terima pengaduan</p>
+          <div className="mt-1.5 flex items-center gap-2">
+            <CheckCircle2 className="size-5 text-status-done" aria-hidden="true" />
+            <h2 className="text-lg font-bold">Pengaduan terkirim</h2>
+          </div>
         </div>
-        <p className="mt-2 text-sm text-ink/80">
-          Simpan kode tiket ini. Kode inilah satu-satunya cara untuk melacak laporanmu, dan kode tidak
-          dikirim ke nomor telepon.
-        </p>
-        <p className="mt-3 rounded-field bg-primary-tint px-4 py-2.5 font-mono text-xl font-bold tracking-wider">
-          {state.ticketCode}
-        </p>
-        <div className="mt-3 flex flex-wrap items-center gap-3">
-          <CopyButton value={state.ticketCode} />
-          <StatusBadge status="menunggu_verifikasi" />
-        </div>
-        <p className="mt-3 text-xs text-muted">
-          Nomor laporan publik: {state.publicRef}. Admin desa memeriksa laporan paling lama 2 hari kerja.
-        </p>
-        <div className="mt-5 flex flex-wrap gap-3">
-          <a
-            href={`/lacak?kode=${encodeURIComponent(state.ticketCode)}`}
-            className="inline-flex rounded-field bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary hover:bg-primary-hover"
-          >
-            Lacak laporan ini
-          </a>
-          <a
-            href="/pengaduan"
-            className="inline-flex rounded-field border border-line px-4 py-2.5 text-sm font-semibold hover:bg-primary-tint"
-          >
-            Buat pengaduan lain
-          </a>
+        <div className="p-5 md:p-6">
+          <p className="text-sm leading-relaxed text-ink/80">
+            Simpan kode tiket ini. Kode inilah satu-satunya cara untuk melacak laporanmu, dan kode tidak
+            dikirim ke nomor telepon.
+          </p>
+          <div className="mt-4 rounded-field border border-dashed border-primary/40 bg-primary-tint px-4 py-3">
+            <p className="text-xs font-medium text-muted">Kode tiket</p>
+            <p className="mt-1 break-all font-mono text-xl font-bold tracking-wider">{state.ticketCode}</p>
+          </div>
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            <CopyButton value={state.ticketCode} />
+            <StatusBadge status="menunggu_verifikasi" />
+          </div>
+          <p className="mt-4 text-xs leading-relaxed text-muted">
+            Nomor laporan publik: <span className="font-mono text-ink">{state.publicRef}</span>. Admin desa memeriksa
+            laporan paling lama 2 hari kerja.
+          </p>
+          <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
+            <a
+              href={`/lacak?kode=${encodeURIComponent(state.ticketCode)}`}
+              className="inline-flex min-h-11 items-center justify-center rounded-field bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary hover:bg-primary-hover"
+            >
+              Lacak laporan ini
+            </a>
+            <a
+              href="/pengaduan"
+              className="inline-flex min-h-11 items-center justify-center rounded-field border border-line px-4 py-2.5 text-sm font-semibold hover:bg-canvas"
+            >
+              Buat pengaduan lain
+            </a>
+          </div>
         </div>
       </section>
     );
@@ -100,7 +107,7 @@ export default function ComplaintForm({ categories }: { categories: Category[] }
       {state.status === "error" && state.message && (
         <p
           role="alert"
-          className="rounded-field border border-status-rejected/30 bg-status-rejected/10 px-4 py-2.5 text-sm font-medium"
+          className="rounded-card border border-status-rejected/30 bg-status-rejected/10 px-4 py-3 text-sm font-medium"
         >
           {state.message}
         </p>
@@ -115,10 +122,13 @@ export default function ComplaintForm({ categories }: { categories: Category[] }
       <div className="grid gap-4 lg:grid-cols-[1.5fr_1fr] lg:items-start">
         {/* Kiri: isi aduan */}
         <div className={card}>
-          <fieldset className="space-y-3.5">
-            <legend className="mb-3 text-base font-bold">Isi laporan</legend>
+          <fieldset className="space-y-4">
+            <legend className="mb-4 flex items-center gap-2.5 text-base font-bold">
+              <span className="font-mono text-xs font-semibold text-primary-hover" aria-hidden="true">01</span>
+              Isi laporan
+            </legend>
 
-            <div className="grid gap-3.5 sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-2">
               <Field id="category_id" label="Kategori" error={errors.category_id}>
                 <select
                   id="category_id"
@@ -196,7 +206,7 @@ export default function ComplaintForm({ categories }: { categories: Category[] }
                 multiple
                 aria-invalid={!!errors.photos}
                 aria-describedby={describe("photos")}
-                className={`${inputClass} file:mr-3 file:rounded-md file:border-0 file:bg-primary-tint file:px-2.5 file:py-1 file:text-xs file:font-medium`}
+                className={`${inputClass} file:mr-3 file:rounded-field file:border-0 file:bg-primary-tint file:px-2.5 file:py-1.5 file:text-xs file:font-medium file:text-primary-hover`}
               />
             </Field>
           </fieldset>
@@ -205,8 +215,11 @@ export default function ComplaintForm({ categories }: { categories: Category[] }
         {/* Kanan: identitas pelapor */}
         <div className="space-y-4">
           <div className={card}>
-            <fieldset className="space-y-3.5">
-              <legend className="mb-3 text-base font-bold">Data pelapor</legend>
+            <fieldset className="space-y-4">
+              <legend className="mb-4 flex items-center gap-2.5 text-base font-bold">
+                <span className="font-mono text-xs font-semibold text-primary-hover" aria-hidden="true">02</span>
+                Data pelapor
+              </legend>
               <Field id="reporter_name" label="Nama lengkap" error={errors.reporter_name}>
                 <input
                   id="reporter_name"
@@ -246,7 +259,7 @@ export default function ComplaintForm({ categories }: { categories: Category[] }
             </fieldset>
           </div>
 
-          <p className="flex gap-2.5 rounded-card bg-primary-tint px-4 py-3 text-sm text-ink/80">
+          <p className="flex gap-2.5 rounded-card border border-line bg-primary-tint px-4 py-3.5 text-sm leading-relaxed text-ink/80">
             <Lock className="mt-0.5 size-4 shrink-0 text-primary-hover" aria-hidden="true" />
             <span>
               Nama, telepon, dan alamatmu hanya dilihat admin dan petugas terkait. Yang tampil di halaman publik
@@ -256,12 +269,12 @@ export default function ComplaintForm({ categories }: { categories: Category[] }
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-line bg-surface px-5 py-3">
+      <div className="flex flex-col gap-3 rounded-card border border-line bg-surface p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5 sm:py-3.5">
         <p className="text-sm text-muted">Verifikasi paling lama 2 hari kerja. Kamu mendapat kode tiket setelah terkirim.</p>
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex rounded-field bg-primary px-6 py-2.5 text-sm font-semibold text-on-primary hover:bg-primary-hover disabled:opacity-60"
+          className="inline-flex min-h-11 w-full shrink-0 items-center justify-center rounded-field bg-primary px-6 py-2.5 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-hover disabled:opacity-60 sm:w-auto"
         >
           {pending ? "Mengirim..." : "Kirim pengaduan"}
         </button>

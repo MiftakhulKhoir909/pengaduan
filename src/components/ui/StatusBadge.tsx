@@ -43,14 +43,14 @@ export default function StatusBadge({
   return (
     <span className="inline-flex flex-wrap items-center gap-1.5">
       <span
-        className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium text-ink ${tone.box}`}
+        className={`inline-flex items-center gap-1.5 rounded-field border px-2.5 py-1 text-xs font-medium leading-none text-ink ${tone.box}`}
       >
-        <Icon className={`size-3.5 ${tone.icon}`} aria-hidden="true" />
+        <Icon className={`size-3.5 shrink-0 ${tone.icon}`} aria-hidden="true" />
         {meta.label}
       </span>
       {late && (
-        <span className="inline-flex items-center gap-1 rounded-full bg-status-late px-2.5 py-1 text-xs font-semibold text-on-primary">
-          <AlertTriangle className="size-3.5" aria-hidden="true" />
+        <span className="inline-flex items-center gap-1 rounded-field bg-status-late px-2.5 py-1 text-xs font-semibold leading-none text-on-primary">
+          <AlertTriangle className="size-3.5 shrink-0" aria-hidden="true" />
           Terlambat
         </span>
       )}

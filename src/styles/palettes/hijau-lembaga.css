@@ -1,0 +1,32 @@
+/*
+ * Palet Hijau Lembaga ("Buku Layanan Desa").
+ * Kertas hangat, tinta hijau tua, hijau pinang sebagai warna utama,
+ * kunyit sebagai aksen. Cocok dengan suasana balai desa dan buku administrasi.
+ */
+@theme {
+  /* Warna utama */
+  --color-primary: #1f5a43;
+  --color-primary-hover: #174534;
+  --color-primary-tint: #e8f0ea;
+  --color-accent: #c8963e;
+  --color-on-primary: #fdfcf8;
+  --color-on-dark: #f7f4eb;
+
+  /* Permukaan dan teks */
+  --color-canvas: #f5f2e8;
+  --color-surface: #fffdf8;
+  --color-ink: #1c2a23;
+  --color-muted: #5c6a61;
+  --color-line: #dcd5c3;
+
+  /* Warna status pengaduan */
+  --color-status-queue: #6b6a5c;
+  --color-status-review: #0f6e7a;
+  --color-status-paused: #6b4a8a;
+  --color-status-progress: #9a5b0f;
+  --color-status-validate: #0e6657;
+  --color-status-fix: #b2451c;
+  --color-status-done: #2c7a4b;
+  --color-status-rejected: #a32626;
+  --color-status-late: #b3261e;
+}

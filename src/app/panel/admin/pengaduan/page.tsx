@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import AdminComplaintTable from "@/components/panel/AdminComplaintTable";
 import AutoSubmitSelect from "@/components/ui/AutoSubmitSelect";
 import { inputClass } from "@/components/ui/fields";
@@ -48,8 +48,8 @@ export default async function AdminPengaduan({
   return (
     <div className="space-y-4">
       <header>
-        <h1 className="text-xl font-extrabold tracking-tight md:text-2xl">Pengaduan</h1>
-        <p className="mt-0.5 text-sm text-muted">
+        <h1 className="text-xl font-bold md:text-2xl">Pengaduan</h1>
+        <p className="mt-1 text-sm text-muted">
           {total.toLocaleString("id-ID")} pengaduan{tab.key === "semua" ? "" : ` dengan status ${tab.label.toLowerCase()}`}.
         </p>
       </header>
@@ -69,7 +69,7 @@ export default async function AdminPengaduan({
           />
           <button
             type="submit"
-            className="rounded-field bg-primary px-4 py-2 text-sm font-semibold text-on-primary hover:bg-primary-hover"
+            className="min-h-11 shrink-0 rounded-field bg-primary px-4 py-2 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-hover"
           >
             Cari
           </button>
@@ -97,7 +97,10 @@ export default async function AdminPengaduan({
       {totalPages > 1 && (
         <nav aria-label="Halaman" className="flex items-center justify-between text-sm">
           {page > 1 ? (
-            <Link href={href({ hal: page - 1 })} className="rounded-field border border-line px-4 py-2 font-medium hover:bg-primary-tint">
+            <Link
+              href={href({ hal: page - 1 })}
+              className="inline-flex min-h-11 items-center rounded-field border border-line bg-surface px-4 py-2 font-medium transition-colors hover:bg-canvas"
+            >
               Sebelumnya
             </Link>
           ) : (
@@ -107,7 +110,10 @@ export default async function AdminPengaduan({
             Halaman {page} dari {totalPages}
           </span>
           {page < totalPages ? (
-            <Link href={href({ hal: page + 1 })} className="rounded-field border border-line px-4 py-2 font-medium hover:bg-primary-tint">
+            <Link
+              href={href({ hal: page + 1 })}
+              className="inline-flex min-h-11 items-center rounded-field border border-line bg-surface px-4 py-2 font-medium transition-colors hover:bg-canvas"
+            >
               Berikutnya
             </Link>
           ) : (

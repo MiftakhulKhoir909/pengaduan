@@ -21,14 +21,14 @@ export type ComplaintStatus = (typeof STATUSES)[number];
  * Warna asli ada di src/styles/theme.css.
  */
 export const TONES = {
-  queue: { box: "border-status-queue/30 bg-status-queue/10", icon: "text-status-queue" },
-  review: { box: "border-status-review/30 bg-status-review/10", icon: "text-status-review" },
-  paused: { box: "border-status-paused/30 bg-status-paused/10", icon: "text-status-paused" },
-  progress: { box: "border-status-progress/30 bg-status-progress/10", icon: "text-status-progress" },
-  validate: { box: "border-status-validate/30 bg-status-validate/10", icon: "text-status-validate" },
-  fix: { box: "border-status-fix/30 bg-status-fix/10", icon: "text-status-fix" },
-  done: { box: "border-status-done/30 bg-status-done/10", icon: "text-status-done" },
-  rejected: { box: "border-status-rejected/30 bg-status-rejected/10", icon: "text-status-rejected" },
+  queue: { box: "border-status-queue/25 bg-status-queue/10", icon: "text-status-queue" },
+  review: { box: "border-status-review/25 bg-status-review/10", icon: "text-status-review" },
+  paused: { box: "border-status-paused/25 bg-status-paused/10", icon: "text-status-paused" },
+  progress: { box: "border-status-progress/25 bg-status-progress/10", icon: "text-status-progress" },
+  validate: { box: "border-status-validate/25 bg-status-validate/10", icon: "text-status-validate" },
+  fix: { box: "border-status-fix/25 bg-status-fix/10", icon: "text-status-fix" },
+  done: { box: "border-status-done/25 bg-status-done/10", icon: "text-status-done" },
+  rejected: { box: "border-status-rejected/25 bg-status-rejected/10", icon: "text-status-rejected" },
 } as const;
 
 export type Tone = keyof typeof TONES;

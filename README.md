@@ -111,7 +111,7 @@ Semua teks, angka, foto, dan pengalih ada di **`src/config/site.ts`** (teks di s
 | Yang ingin diatur | Letaknya |
 |---|---|
 | Posisi hero: tengah atau kiri-kanan | `hero.layout`: `"center"` atau `"split"` |
-| Gambar latar hero | taruh file di `public/images/`, lalu isi `hero.image`, contoh `"/images/hero.jpg"` (kosong = gradasi warna tema) |
+| Gambar latar hero | taruh file di `public/images/`, lalu isi `hero.image`, contoh `"/images/hero.jpg"`. Default `"/images/hero-desa.svg"` (ilustrasi lanskap, bisa diganti foto asli desa; kosong = latar warna primer tema) |
 | Visi, misi, profil | `vision`, `missions`, `profile` |
 | Dusun, RT, warga | `population` |
 | Peta: gambar zoom atau Google Maps | `map.mode`: `"image"` atau `"embed"` |
@@ -130,12 +130,25 @@ beserta langkah perbaikannya. Isi kunci tidak pernah ditampilkan, dan halaman in
 
 ## Mengganti warna, font, atau sudut
 
-Cukup edit **satu file: `src/styles/theme.css`**. Semua komponen memakai nama token
-(`bg-primary`, `text-ink`, `border-line`, dst.), tidak ada kode warna lain di kode program.
-Contoh: ubah `--color-primary` dan seluruh tombol, link, serta ikon merek ikut berubah.
+Arah desain dan aturan komponen ada di **`DESIGN.md`**, ringkasan produk di **`PRODUCT.md`**.
 
-Yang tidak ada di file itu: dua font (Inter dan Plus Jakarta Sans) dipilih di `src/app/layout.tsx`,
-dan ilustrasi hero (`src/components/public/HeroScene.tsx`) memakai token warna yang sama.
+- **Bentuk, bayangan, gerak, pemetaan font:** `src/styles/theme.css` (`--radius-card`, `--radius-field`, `--shadow-*`, `--ease-out-soft`).
+- **Warna:** tiga palet siap pakai di `src/styles/palettes/`:
+  - `biru-embun.css` — default aktif, biru tenang di atas kertas sejuk.
+  - `hijau-lembaga.css` — alternatif, hijau daun di atas kertas krem.
+  - `marun-kearsipan.css` — alternatif, marun arsip di atas kertas gading.
+- **Ganti palet:** buka `src/app/globals.css`, tukar komentar dua baris `@import` palet:
+
+  ```css
+  /* Palet aktif: ganti satu baris di bawah untuk berpindah palet. */
+  /* @import "../styles/palettes/biru-embun.css"; */
+  @import "../styles/palettes/hijau-lembaga.css";
+  ```
+
+  Tidak ada tombol ganti tema di UI; palet dipilih saat build.
+- **Mengubah warna satu palet:** edit token di file paletnya (`--color-primary`, `--color-ink`, dst.). Semua komponen memakai nama token (`bg-primary`, `text-ink`, `border-line`, ...), tanpa kode warna lain di kode program.
+- **Font:** Bricolage Grotesque (heading) dan Figtree (UI/body) dipilih lewat `next/font` di `src/app/layout.tsx`, dipetakan ke `--font-heading` dan `--font-sans` di `src/styles/theme.css`.
+- **Ilustrasi hero:** `public/images/hero-desa.svg` adalah ilustrasi lanskap bawaan; ganti dengan foto desa (lebar minimal 1600px, di bawah 400 KB) lewat `hero.image` di `src/config/site.ts`.
 
 ## Struktur folder
 

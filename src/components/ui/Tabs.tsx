@@ -31,7 +31,7 @@ export default function Tabs({
 
   const listClass =
     variant === "pill"
-      ? "flex gap-1 rounded-field bg-primary-tint p-1"
+      ? "flex gap-1 overflow-x-auto rounded-field border border-line bg-canvas p-1"
       : "flex gap-1 overflow-x-auto border-b border-line";
 
   return (
@@ -41,9 +41,11 @@ export default function Tabs({
           const on = t.key === active;
           const base =
             variant === "pill"
-              ? `flex-1 rounded-md px-3 py-2 text-sm ${on ? "bg-surface font-semibold shadow-sm" : "font-medium text-muted hover:text-ink"}`
-              : `-mb-px shrink-0 border-b-2 px-4 py-2.5 text-sm ${
-                  on ? "border-primary font-semibold" : "border-transparent font-medium text-muted hover:text-ink"
+              ? `min-h-11 flex-1 whitespace-nowrap rounded-field px-3 py-2 text-sm transition-colors ${
+                  on ? "bg-surface font-semibold text-ink shadow-sm" : "font-medium text-muted hover:text-ink"
+                }`
+              : `-mb-px min-h-11 shrink-0 border-b-2 px-4 py-2.5 text-sm transition-colors ${
+                  on ? "border-primary font-semibold text-ink" : "border-transparent font-medium text-muted hover:text-ink"
                 }`;
           return (
             <button
@@ -63,7 +65,7 @@ export default function Tabs({
             >
               {t.label}
               {typeof t.count === "number" && t.count > 0 && (
-                <span className="rounded-full bg-primary-tint px-1.5 text-xs font-medium text-primary-hover">
+                <span className="rounded-field bg-primary-tint px-1.5 py-0.5 text-[11px] font-semibold leading-none text-primary-hover">
                   {t.count}
                 </span>
               )}

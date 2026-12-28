@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import CategorySection from "./CategorySection";
 import DivisionSection from "./DivisionSection";
 import HolidaySection from "./HolidaySection";
@@ -24,8 +24,8 @@ export default async function Pengelolaan({
   return (
     <div className="space-y-4">
       <header>
-        <h1 className="text-xl font-extrabold tracking-tight md:text-2xl">Pengelolaan</h1>
-        <p className="mt-0.5 text-sm text-muted">Atur akun petugas, divisi, kategori, dan hari libur untuk perhitungan SLA.</p>
+        <h1 className="text-xl font-bold tracking-tight md:text-2xl">Pengelolaan</h1>
+        <p className="mt-1 text-sm text-muted">Atur akun petugas, divisi, kategori, dan hari libur untuk perhitungan SLA.</p>
       </header>
 
       <nav aria-label="Bagian pengelolaan" className="flex gap-1 overflow-x-auto border-b border-line">
@@ -34,8 +34,10 @@ export default async function Pengelolaan({
             key={t.key}
             href={`/panel/admin/pengelolaan?tab=${t.key}`}
             aria-current={t.key === tab ? "page" : undefined}
-            className={`-mb-px shrink-0 border-b-2 px-4 py-2.5 text-sm ${
-              t.key === tab ? "border-primary font-semibold" : "border-transparent font-medium text-muted hover:text-ink"
+            className={`-mb-px min-h-11 shrink-0 whitespace-nowrap border-b-2 px-4 py-2.5 text-sm transition-colors ${
+              t.key === tab
+                ? "border-primary font-semibold text-ink"
+                : "border-transparent font-medium text-muted hover:text-ink"
             }`}
           >
             {t.label}

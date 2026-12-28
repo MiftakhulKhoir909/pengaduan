@@ -96,7 +96,7 @@ export default function ZoomableImage({ src, alt }: { src: string; alt: string }
   }
 
   const btn =
-    "grid size-9 place-items-center rounded-lg bg-surface text-ink shadow-md ring-1 ring-line hover:bg-primary-tint disabled:opacity-40";
+    "grid size-11 place-items-center rounded-field border border-line bg-surface text-ink transition-colors hover:bg-primary-tint disabled:opacity-40";
 
   return (
     <div>

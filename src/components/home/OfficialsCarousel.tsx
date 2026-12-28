@@ -43,7 +43,7 @@ export default function OfficialsCarousel({ officials }: { officials: Official[]
 
   const scrollable = !(edge.start && edge.end);
   const arrow =
-    "grid size-9 place-items-center rounded-full border border-line bg-surface shadow-sm hover:bg-primary-tint disabled:opacity-40 disabled:hover:bg-surface";
+    "grid size-11 place-items-center rounded-field border border-line bg-surface text-ink transition-colors hover:border-primary/50 hover:bg-primary-tint disabled:opacity-40 disabled:hover:border-line disabled:hover:bg-surface";
 
   return (
     <div>
@@ -62,23 +62,23 @@ export default function OfficialsCarousel({ officials }: { officials: Official[]
         ref={track}
         tabIndex={0}
         aria-label="Daftar perangkat desa"
-        className="-mx-4 flex snap-x snap-mandatory gap-3.5 overflow-x-auto scroll-smooth px-4 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="-mx-4 flex snap-x snap-mandatory gap-3.5 overflow-x-auto scroll-smooth px-4 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {officials.map((o) => (
           <li
             key={`${o.role}-${o.name}`}
-            className="w-36 shrink-0 snap-start overflow-hidden rounded-2xl sm:w-40 border border-line bg-surface shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+            className="w-40 shrink-0 snap-start overflow-hidden rounded-card border border-line bg-surface transition-colors hover:border-primary/40"
           >
             <div className="aspect-[4/5] w-full bg-primary-tint">
               {o.photo ? (
                 <img src={o.photo} alt={`Foto ${o.name}`} loading="lazy" className="size-full object-cover" />
               ) : (
-                <div className="grid size-full place-items-center font-heading text-4xl font-extrabold text-primary-hover/60" aria-hidden="true">
+                <div className="grid size-full place-items-center font-heading text-3xl font-semibold text-primary/45" aria-hidden="true">
                   {initials(o.name)}
                 </div>
               )}
             </div>
-            <div className="p-3">
+            <div className="p-3.5">
               <p className="font-heading text-sm font-bold leading-snug">{o.name}</p>
               <p className="mt-0.5 text-xs text-muted">{o.role}</p>
             </div>

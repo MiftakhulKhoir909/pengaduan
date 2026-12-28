@@ -1,4 +1,4 @@
-import { changeOwnPassword, updateOwnName } from "@/app/panel/account-actions";
+﻿import { changeOwnPassword, updateOwnName } from "@/app/panel/account-actions";
 import { getCurrentProfile } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import Labeled from "@/components/ui/Labeled";
@@ -23,7 +23,7 @@ export default async function AccountPanel() {
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="text-2xl font-extrabold tracking-tight">Profil akun</h1>
+        <h1 className="text-2xl font-bold tracking-tight">Profil akun</h1>
         <p className="mt-1 text-muted">Data akun dan keamanan login.</p>
       </header>
 

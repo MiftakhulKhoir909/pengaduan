@@ -1,4 +1,4 @@
-import { siteConfig } from "@/config/site";
+﻿import { siteConfig } from "@/config/site";
 import ZoomableImage from "./ZoomableImage";
 
 export default function MapSection() {
@@ -6,14 +6,17 @@ export default function MapSection() {
 
   return (
     <section id="peta" className="border-y border-line bg-surface">
-      <div className="mx-auto max-w-6xl px-4 py-10 md:py-14">
-        <h2 className="text-2xl font-extrabold tracking-tight md:text-3xl">Peta wilayah desa</h2>
-        <p className="mt-2 max-w-prose text-base text-ink/80">
-          Letak dusun dan batas wilayah {siteConfig.name}. Gunakan peta ini untuk menunjukkan lokasi masalah
-          saat melapor.
-        </p>
+      <div className="mx-auto max-w-6xl px-4 py-10 md:py-12">
+        <header className="max-w-2xl">
+          <p className="text-sm font-semibold text-primary-hover">Wilayah</p>
+          <h2 className="mt-1.5 text-2xl font-bold md:text-3xl">Peta wilayah desa</h2>
+          <p className="mt-2 text-base leading-relaxed text-ink/80">
+            Letak dusun dan batas wilayah {siteConfig.name}. Gunakan peta ini untuk menunjukkan lokasi masalah
+            saat melapor.
+          </p>
+        </header>
 
-        <div className="mt-5 overflow-hidden rounded-3xl border border-line shadow-sm">
+        <div className="mt-6 overflow-hidden rounded-card border border-line bg-surface">
           {mode === "embed" ? (
             embedUrl ? (
               <iframe
@@ -24,7 +27,7 @@ export default function MapSection() {
                 className="h-72 w-full md:h-[26rem]"
               />
             ) : (
-              <div className="grid h-72 place-items-center md:h-[26rem] bg-primary-tint px-6 text-center text-muted">
+              <div className="grid h-72 place-items-center bg-primary-tint px-6 text-center text-sm text-muted md:h-[26rem]">
                 Peta Google belum diatur. Isi NEXT_PUBLIC_MAP_EMBED_URL di .env.local, atau ubah map.mode
                 menjadi "image" di src/config/site.ts.
               </div>

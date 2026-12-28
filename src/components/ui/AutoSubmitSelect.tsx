@@ -19,7 +19,7 @@ export default function AutoSubmitSelect({
 }) {
   return (
     <label
-      className={`flex min-w-0 items-center gap-2 rounded-field border border-line bg-surface pl-3 text-sm focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/30 ${className}`}
+      className={`flex min-h-11 min-w-0 items-center gap-2 rounded-field border border-line bg-surface pl-3 text-sm transition-colors focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/25 ${className}`}
     >
       <span className="shrink-0 text-muted">{label}</span>
       <select

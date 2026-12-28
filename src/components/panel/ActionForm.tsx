@@ -6,7 +6,7 @@ import type { ActionResult } from "@/lib/action-result";
 const TONES = {
   primary: "bg-primary text-on-primary hover:bg-primary-hover",
   danger: "bg-status-rejected text-on-primary hover:brightness-90",
-  neutral: "border border-line bg-surface hover:bg-primary-tint",
+  neutral: "border border-line bg-surface hover:bg-canvas",
 } as const;
 
 /**
@@ -73,7 +73,7 @@ export default function ActionForm({
       <button
         type="submit"
         disabled={pending}
-        className={`inline-flex rounded-field px-4 text-sm font-semibold disabled:opacity-60 ${fullWidth ? "w-full justify-center" : ""} ${inline ? "py-2" : "py-2.5"} ${TONES[tone]}`}
+        className={`inline-flex min-h-11 items-center justify-center rounded-field px-4 text-sm font-semibold transition-colors disabled:opacity-60 ${fullWidth ? "w-full" : ""} ${inline ? "py-2" : "py-2.5"} ${TONES[tone]}`}
       >
         {pending ? pendingLabel : submitLabel}
       </button>

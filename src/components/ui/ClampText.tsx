@@ -13,7 +13,7 @@ export default function ClampText({ text, limit = 160, className = "" }: { text:
         <button
           type="button"
           onClick={() => setOpen(!open)}
-          className="mt-1 text-xs font-medium text-primary-hover hover:underline"
+          className="mt-1 inline-flex min-h-10 items-center text-xs font-medium text-primary-hover hover:underline"
         >
           {open ? "Tutup" : "Selengkapnya"}
         </button>

@@ -1,4 +1,4 @@
-import { Plus } from "lucide-react";
+﻿import { Plus } from "lucide-react";
 import ActionForm from "@/components/panel/ActionForm";
 import ManageToolbar from "@/components/panel/ManageToolbar";
 import Chip from "@/components/ui/Chip";
@@ -112,14 +112,14 @@ export default async function CategorySection({ sp }: { sp: { status?: string; u
         <>
           <ul className="space-y-2.5 md:hidden">
             {rows.map((c) => (
-              <li key={c.id} className="rounded-card border border-line bg-surface p-3.5">
+              <li key={c.id} className="rounded-card border border-line bg-surface p-4">
                 <div className="flex items-start justify-between gap-2">
                   <p className="font-medium">{c.name}</p>
                   <Chip on={c.is_active}>{c.is_active ? "Tampil" : "Disembunyikan"}</Chip>
                 </div>
                 <p className="mt-0.5 text-sm text-muted">{c.complaints} pengaduan</p>
-                <div className="mt-3 flex justify-end">
-                  <Modal trigger="Ubah" title={`Ubah kategori ${c.name}`}>
+                <div className="mt-4 flex justify-end border-t border-line pt-3">
+                  <Modal className="w-full" trigger="Ubah" title={`Ubah kategori ${c.name}`}>
                     <EditForms c={c} idp="m" />
                   </Modal>
                 </div>
@@ -134,7 +134,7 @@ export default async function CategorySection({ sp }: { sp: { status?: string; u
                   <SortHeader label="Nama kategori" link={links.nama} />
                   <SortHeader label="Pengaduan" link={links.pengaduan} />
                   <SortHeader label="Di formulir" link={links.formulir} />
-                  <th scope="col" className="px-4 py-2.5 text-right font-medium">
+                  <th scope="col" className="px-4 py-3 text-right font-medium">
                     Aksi
                   </th>
                 </tr>

@@ -4,7 +4,7 @@ import { useActionState } from "react";
 import { login, type LoginState } from "./actions";
 
 const inputClass =
-  "w-full rounded-field border border-line bg-surface px-3 py-2.5 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30";
+  "min-h-11 w-full rounded-field border border-line bg-surface px-3.5 py-2.5 text-sm text-ink transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25";
 
 export default function LoginForm() {
   const [state, formAction, pending] = useActionState<LoginState, FormData>(login, {});
@@ -31,7 +31,7 @@ export default function LoginForm() {
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded-field bg-primary px-5 py-3 font-semibold text-on-primary hover:bg-primary-hover disabled:opacity-60"
+        className="min-h-12 w-full rounded-field bg-primary px-5 py-3 font-semibold text-on-primary transition-colors hover:bg-primary-hover disabled:opacity-60"
       >
         {pending ? "Memeriksa..." : "Masuk"}
       </button>

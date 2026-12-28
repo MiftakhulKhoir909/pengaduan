@@ -1,5 +1,6 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowLeft } from "lucide-react";
 import PhotoGrid from "@/components/ui/PhotoGrid";
 import StatusBadge from "@/components/ui/StatusBadge";
 import Timeline from "@/components/ui/Timeline";
@@ -24,26 +25,32 @@ export default async function LaporanDetail({ params }: Props) {
   const status = c.status as ComplaintStatus;
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-8 md:py-10">
-      <Link href="/laporan" className="text-sm font-medium text-primary-hover hover:underline">
+    <div className="mx-auto max-w-3xl px-4 py-7 md:py-10">
+      <Link
+        href="/laporan"
+        className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-primary-hover hover:underline"
+      >
+        <ArrowLeft className="size-4" aria-hidden="true" />
         Kembali ke daftar laporan
       </Link>
 
-      <p className="mt-6 font-mono text-sm text-muted">{c.public_ref}</p>
-      <h1 className="mt-1 text-2xl font-extrabold tracking-tight md:text-3xl">{c.title}</h1>
+      <header className="mt-6 border-b border-line pb-6">
+        <p className="font-mono text-sm text-muted">{c.public_ref}</p>
+        <h1 className="mt-1.5 text-2xl font-bold md:text-3xl">{c.title}</h1>
 
-      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted">
-        <StatusBadge status={status} late={isLate({ status, due_date: c.due_date })} />
-        <span>{categoryName(c.category)}</span>
-        <span>Dilaporkan {formatDate(c.created_at)}</span>
-      </div>
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted">
+          <StatusBadge status={status} late={isLate({ status, due_date: c.due_date })} />
+          <span>{categoryName(c.category)}</span>
+          <span>Dilaporkan {formatDate(c.created_at)}</span>
+        </div>
+      </header>
 
       {c.public_note && (
-        <section className="mt-8 rounded-card border border-line bg-surface p-5">
-          <h2 className="font-semibold">
+        <section className="mt-8 rounded-card border border-line border-l-2 border-l-primary bg-surface p-5">
+          <h2 className="text-sm font-semibold text-muted">
             {status === "ditolak" ? "Alasan penolakan" : "Keterangan dari pemerintah desa"}
           </h2>
-          <p className="mt-2 whitespace-pre-line text-ink/80">{c.public_note}</p>
+          <p className="mt-2 whitespace-pre-line leading-relaxed text-ink/85">{c.public_note}</p>
         </section>
       )}
 
@@ -54,15 +61,17 @@ export default async function LaporanDetail({ params }: Props) {
         </section>
       )}
 
-      <section className="mt-10">
+      <section className="mt-8">
         <h2 className="mb-4 text-lg font-bold">Riwayat</h2>
-        <Timeline events={c.events} />
+        <div className="rounded-card border border-line bg-surface p-5">
+          <Timeline events={c.events} />
+        </div>
       </section>
 
       {status !== "ditolak" && (
-        <p className="mt-10 rounded-card border border-line bg-primary-tint/50 p-4 text-sm text-ink/80">
+        <p className="mt-8 rounded-card border border-line bg-primary-tint/60 p-4 text-sm leading-relaxed text-ink/80">
           Kamu pelapornya?{" "}
-          <Link href="/lacak" className="font-medium text-primary-hover hover:underline">
+          <Link href="/lacak" className="font-semibold text-primary-hover hover:underline">
             Lacak dengan kode tiket
           </Link>{" "}
           untuk melihat proses pengerjaan lengkap, termasuk catatan dan foto dari petugas.

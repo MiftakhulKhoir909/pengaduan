@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import TrackForm from "@/components/public/TrackForm";
 import DetailButton from "@/components/ui/DetailButton";
 import StatusBadge from "@/components/ui/StatusBadge";
@@ -12,7 +12,7 @@ export const metadata = { title: "Laporan Publik" };
 type SearchParams = { q?: string; kategori?: string; status?: string; hal?: string };
 
 const fieldClass =
-  "w-full rounded-field border border-line bg-surface px-3 py-2.5 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30";
+  "min-h-11 w-full rounded-field border border-line bg-surface px-3.5 py-2.5 text-sm text-ink transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25";
 
 export default async function LaporanPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
   const sp = await searchParams;
@@ -35,18 +35,22 @@ export default async function LaporanPage({ searchParams }: { searchParams: Prom
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 md:py-10">
-      <h1 className="text-2xl font-extrabold tracking-tight md:text-3xl">Laporan publik</h1>
-      <p className="mt-2 max-w-prose text-ink/80">
-        {stats.total.toLocaleString("id-ID")} laporan masuk, {stats.selesai.toLocaleString("id-ID")} sudah
-        selesai. Nama dan kontak pelapor tidak ditampilkan.
-      </p>
+    <div className="mx-auto max-w-6xl px-4 py-7 md:py-10">
+      <header className="max-w-2xl">
+        <p className="text-sm font-semibold text-primary-hover">Transparansi</p>
+        <h1 className="mt-1.5 text-2xl font-bold md:text-3xl">Laporan publik</h1>
+        <p className="mt-2 text-base leading-relaxed text-ink/80">
+          <span className="font-semibold text-ink">{stats.total.toLocaleString("id-ID")}</span> laporan masuk,{" "}
+          <span className="font-semibold text-ink">{stats.selesai.toLocaleString("id-ID")}</span> sudah selesai. Nama
+          dan kontak pelapor tidak ditampilkan.
+        </p>
+      </header>
 
-      <section aria-labelledby="lacak-judul" className="mt-5 rounded-card bg-primary-tint p-4">
-        <h2 id="lacak-judul" className="mb-2 text-base font-semibold">
+      <section aria-labelledby="lacak-judul" className="mt-6 rounded-card border border-line bg-surface p-4 md:p-5">
+        <h2 id="lacak-judul" className="text-base font-bold">
           Lacak laporanmu dengan kode tiket
         </h2>
-        <div className="max-w-xl">
+        <div className="mt-3 max-w-xl">
           <TrackForm />
         </div>
       </section>
@@ -80,7 +84,7 @@ export default async function LaporanPage({ searchParams }: { searchParams: Prom
         </select>
         <button
           type="submit"
-          className="rounded-field bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary hover:bg-primary-hover"
+          className="min-h-11 rounded-field bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-hover"
         >
           Terapkan
         </button>
@@ -94,14 +98,14 @@ export default async function LaporanPage({ searchParams }: { searchParams: Prom
         <>
           <ul className="mt-6 space-y-2.5 md:hidden">
             {result.rows.map((r) => (
-              <li key={r.public_ref} className="rounded-card border border-line bg-surface p-3.5">
+              <li key={r.public_ref} className="rounded-card border border-line bg-surface p-4">
                 <div className="flex items-center justify-between gap-2 text-xs text-muted">
                   <span className="font-mono">{r.public_ref}</span>
                   <span>{formatDateShort(r.created_at)}</span>
                 </div>
-                <p className="mt-1 line-clamp-2 font-medium">{r.title}</p>
+                <p className="mt-1.5 line-clamp-2 font-medium">{r.title}</p>
                 <p className="mt-0.5 text-sm text-muted">{categoryName(r.category)}</p>
-                <div className="mt-3 flex items-center justify-between gap-2">
+                <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2">
                   <StatusBadge status={r.status as ComplaintStatus} />
                   <DetailButton href={`/laporan/${r.public_ref}`} />
                 </div>
@@ -123,7 +127,7 @@ export default async function LaporanPage({ searchParams }: { searchParams: Prom
               </thead>
               <tbody className="divide-y divide-line">
                 {result.rows.map((r) => (
-                  <tr key={r.public_ref}>
+                  <tr key={r.public_ref} className="transition-colors hover:bg-canvas/60">
                     <td className="whitespace-nowrap px-4 py-3 font-mono text-xs">{r.public_ref}</td>
                     <td className="max-w-sm px-4 py-3 font-medium">{r.title}</td>
                     <td className="px-4 py-3">{categoryName(r.category)}</td>
@@ -143,9 +147,12 @@ export default async function LaporanPage({ searchParams }: { searchParams: Prom
       )}
 
       {totalPages > 1 && (
-        <nav aria-label="Halaman" className="mt-6 flex items-center justify-between text-sm">
+        <nav aria-label="Halaman" className="mt-6 flex items-center justify-between gap-3 text-sm">
           {page > 1 ? (
-            <Link href={pageHref(page - 1)} className="rounded-field border border-line px-4 py-2 font-medium hover:bg-primary-tint">
+            <Link
+              href={pageHref(page - 1)}
+              className="inline-flex min-h-11 items-center rounded-field border border-line bg-surface px-4 py-2 font-medium transition-colors hover:bg-canvas"
+            >
               Sebelumnya
             </Link>
           ) : (
@@ -155,7 +162,10 @@ export default async function LaporanPage({ searchParams }: { searchParams: Prom
             Halaman {page} dari {totalPages}
           </span>
           {page < totalPages ? (
-            <Link href={pageHref(page + 1)} className="rounded-field border border-line px-4 py-2 font-medium hover:bg-primary-tint">
+            <Link
+              href={pageHref(page + 1)}
+              className="inline-flex min-h-11 items-center rounded-field border border-line bg-surface px-4 py-2 font-medium transition-colors hover:bg-canvas"
+            >
               Berikutnya
             </Link>
           ) : (

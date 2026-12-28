@@ -27,7 +27,7 @@ export default function TaskTable({
     sort?.[key] ? (
       <SortHeader label={label} link={sort[key]} />
     ) : (
-      <th scope="col" className="px-4 py-2.5 font-medium">
+      <th scope="col" className="px-4 py-3 font-medium">
         {label}
       </th>
     );
@@ -46,15 +46,15 @@ export default function TaskTable({
     <>
       <ul className="space-y-2.5 md:hidden">
         {rows.map((r) => (
-          <li key={r.id} className="rounded-card border border-line bg-surface p-3.5">
+          <li key={r.id} className="rounded-card border border-line bg-surface p-4">
             <p className="font-mono text-xs text-muted">{r.public_ref}</p>
-            <p className="mt-1 line-clamp-2 font-medium">{r.title}</p>
+            <p className="mt-1.5 line-clamp-2 font-medium">{r.title}</p>
             <p className="mt-1 flex items-start gap-1.5 text-sm text-muted">
               <MapPin className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
               <span className="line-clamp-1">{r.location_text}</span>
             </p>
             <p className="mt-1.5 text-sm">{when(r)}</p>
-            <div className="mt-3 flex items-center justify-between gap-2">
+            <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2">
               <StatusBadge status={r.status as ComplaintStatus} late={lateOf(r)} />
               <DetailButton href={`/panel/petugas/tugas/${r.id}`} />
             </div>
@@ -70,12 +70,12 @@ export default function TaskTable({
               {th("tugas", "Tugas")}
               {th("tenggat", showResolved ? "Selesai" : "Tenggat")}
               {th("status", "Status")}
-              <th className="px-4 py-2.5 text-right font-medium">Aksi</th>
+              <th className="px-4 py-3 text-right font-medium">Aksi</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-line">
             {rows.map((r) => (
-              <tr key={r.id}>
+              <tr key={r.id} className="transition-colors hover:bg-canvas/60">
                 <td className="whitespace-nowrap px-4 py-3 font-mono text-xs">{r.public_ref}</td>
                 <td className="max-w-sm px-4 py-3">
                   <span className="line-clamp-2 font-medium">{r.title}</span>
