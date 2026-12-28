@@ -1,0 +1,15 @@
+node_modules
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+
+# Rahasia: jangan pernah di-commit
+.env*.local
+.env
+# Added by code-review-graph
+.code-review-graph/
+
+# Perkakas agen lokal (tidak ikut repo)
+.agents/
+opencode.jsonc
