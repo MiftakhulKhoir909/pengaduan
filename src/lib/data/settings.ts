@@ -6,8 +6,8 @@ import { createAdminClient } from "@/lib/supabase/admin";
 
 export const THEME_CACHE_TAG = "site-theme";
 
-async function fetchThemeSettings(): Promise<ThemeSettings> {
-  try {
+const getCachedThemeSettings = unstable_cache(
+  async () => {
     const { data, error } = await createAdminClient()
       .from("site_settings")
       .select("value")
@@ -15,13 +15,17 @@ async function fetchThemeSettings(): Promise<ThemeSettings> {
       .maybeSingle();
     if (error) throw error;
     return normalizeThemeSettings(data?.value);
+  },
+  ["site-theme"],
+  { tags: [THEME_CACHE_TAG] },
+);
+
+/** Tema aktif dibaca di root layout. Kegagalan tidak di-cache agar pulih otomatis. */
+export async function getThemeSettings(): Promise<ThemeSettings> {
+  try {
+    return await getCachedThemeSettings();
   } catch (e) {
     console.error("getThemeSettings gagal:", describeError(e));
     return { ...DEFAULT_THEME_SETTINGS };
   }
 }
-
-/** Tema aktif dibaca di root layout. Di-cache dengan tag agar tidak query tiap request. */
-export const getThemeSettings = unstable_cache(fetchThemeSettings, ["site-theme"], {
-  tags: [THEME_CACHE_TAG],
-});
