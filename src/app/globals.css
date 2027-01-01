@@ -1,9 +1,13 @@
 @import "tailwindcss";
 @import "../styles/theme.css";
 
-/* Palet aktif: ganti satu baris di bawah untuk berpindah palet. */
+/*
+ * Palet default (sekaligus sumber token Tailwind) + palet lain sebagai override
+ * lewat atribut data-theme di <html>. Tema aktif diatur dari panel admin.
+ */
 @import "../styles/palettes/biru-embun.css";
-/* @import "../styles/palettes/hijau-lembaga.css"; */
+@import "../styles/palettes/hijau-lembaga.css";
+@import "../styles/palettes/marun-kearsipan.css";
 
 @layer base {
   html {

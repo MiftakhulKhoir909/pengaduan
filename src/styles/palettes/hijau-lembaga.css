@@ -3,7 +3,7 @@
  * Kertas hangat, tinta hijau tua, hijau pinang sebagai warna utama,
  * kunyit sebagai aksen. Cocok dengan suasana balai desa dan buku administrasi.
  */
-@theme {
+:root[data-theme="hijau-lembaga"] {
   /* Warna utama */
   --color-primary: #1f5a43;
   --color-primary-hover: #174534;

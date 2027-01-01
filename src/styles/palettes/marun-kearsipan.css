@@ -3,7 +3,7 @@
  * Kertas gading, tinta cokelat gelap, marun arsip sebagai warna utama,
  * dan emas tua sebagai aksen. Terasa seperti buku register dan sampul arsip desa.
  */
-@theme {
+:root[data-theme="marun-kearsipan"] {
   /* Warna utama */
   --color-primary: #7e2f3c;
   --color-primary-hover: #61222d;

@@ -1,14 +1,24 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { z } from "zod";
+import {
+  COLOR_TOKEN_DEFS,
+  DEFAULT_PRESET,
+  isHexColor,
+  isPresetKey,
+  type ColorKey,
+  type ThemeColors,
+  type ThemeSettings,
+} from "@/config/themes";
 import type { ActionResult } from "@/lib/action-result";
-import { getCurrentProfile } from "@/lib/auth";
+import { getCurrentProfile, type Profile } from "@/lib/auth";
+import { THEME_CACHE_TAG } from "@/lib/data/settings";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 
 type Db = Awaited<ReturnType<typeof createClient>>;
-type Ctx = { db: Db; fd: FormData };
+type Ctx = { db: Db; fd: FormData; profile: Profile };
 
 const done = (message: string): ActionResult => ({ ok: true, message });
 const fail = (message: string): ActionResult => ({ ok: false, message });
@@ -23,7 +33,7 @@ async function run(fd: FormData, handler: (c: Ctx) => Promise<ActionResult>): Pr
     const profile = await getCurrentProfile();
     if (!profile || profile.role !== "admin") return fail("Sesi berakhir atau akses ditolak. Masuk lagi lewat /panel/login.");
     const db = await createClient();
-    const result = await handler({ db, fd });
+    const result = await handler({ db, fd, profile });
     if (result.ok) revalidatePath("/panel/admin/pengelolaan");
     return result;
   } catch (e) {
@@ -226,5 +236,47 @@ export async function deleteHoliday(fd: FormData) {
     const { error } = await c.db.from("holidays").delete().eq("date", date);
     if (error) throw error;
     return done("Hari libur dihapus.");
+  });
+}
+
+// ------------------------------------------------------------------- Tema
+
+export async function updateTheme(fd: FormData) {
+  return run(fd, async (c) => {
+    const mode = text(c.fd, "mode");
+    let value: ThemeSettings;
+
+    if (mode === "preset") {
+      const preset = text(c.fd, "preset");
+      if (!isPresetKey(preset)) return fail("Pilihan tema tidak dikenal.");
+      value = { mode: "preset", preset };
+    } else if (mode === "custom") {
+      const colors = {} as ThemeColors;
+      for (const key of Object.keys(COLOR_TOKEN_DEFS) as ColorKey[]) {
+        const color = text(c.fd, key);
+        if (!isHexColor(color)) {
+          return fail("Warna tidak valid. Gunakan format hex 6 digit, contoh #2d5f9e.");
+        }
+        colors[key] = color.toLowerCase();
+      }
+      value = { mode: "custom", base: DEFAULT_PRESET, colors };
+    } else {
+      return fail("Mode tema tidak valid.");
+    }
+
+    const { error } = await c.db.from("site_settings").upsert(
+      {
+        key: "theme",
+        value,
+        updated_at: new Date().toISOString(),
+        updated_by: c.profile.id,
+      },
+      { onConflict: "key" },
+    );
+    if (error) throw error;
+
+    revalidateTag(THEME_CACHE_TAG);
+    revalidatePath("/", "layout");
+    return done(mode === "preset" ? "Tema preset diterapkan." : "Tema kustom disimpan.");
   });
 }

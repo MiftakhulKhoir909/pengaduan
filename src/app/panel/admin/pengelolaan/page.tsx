@@ -3,6 +3,7 @@ import CategorySection from "./CategorySection";
 import DivisionSection from "./DivisionSection";
 import HolidaySection from "./HolidaySection";
 import StaffSection from "./StaffSection";
+import ThemeSection from "./ThemeSection";
 
 export const metadata = { title: "Pengelolaan" };
 
@@ -11,6 +12,7 @@ const TABS = [
   { key: "divisi", label: "Divisi" },
   { key: "kategori", label: "Kategori pengaduan" },
   { key: "libur", label: "Hari libur" },
+  { key: "tema", label: "Tema" },
 ];
 
 export default async function Pengelolaan({
@@ -25,7 +27,9 @@ export default async function Pengelolaan({
     <div className="space-y-4">
       <header>
         <h1 className="text-xl font-bold tracking-tight md:text-2xl">Pengelolaan</h1>
-        <p className="mt-1 text-sm text-muted">Atur akun petugas, divisi, kategori, dan hari libur untuk perhitungan SLA.</p>
+        <p className="mt-1 text-sm text-muted">
+          Atur akun petugas, divisi, kategori, hari libur untuk perhitungan SLA, dan tema tampilan situs.
+        </p>
       </header>
 
       <nav aria-label="Bagian pengelolaan" className="flex gap-1 overflow-x-auto border-b border-line">
@@ -49,6 +53,7 @@ export default async function Pengelolaan({
       {tab === "divisi" && <DivisionSection sp={sp} />}
       {tab === "kategori" && <CategorySection sp={sp} />}
       {tab === "libur" && <HolidaySection sp={sp} />}
+      {tab === "tema" && <ThemeSection />}
     </div>
   );
 }

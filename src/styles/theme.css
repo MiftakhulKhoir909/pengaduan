@@ -2,11 +2,9 @@
  * ============================================================
  *  TOKEN BENTUK, FONT, BAYANGAN, DAN GERAK
  * ============================================================
- *  Warna ada di src/styles/palettes/. Pilih palet aktif lewat
- *  satu baris @import di src/app/globals.css:
- *    - palettes/biru-embun.css     (default)
- *    - palettes/hijau-lembaga.css
- *    - palettes/marun-kearsipan.css
+ *  Warna ada di src/styles/palettes/. Palet default (biru-embun) didefinisikan
+ *  lewat @theme, palet lain menimpa variabel saat <html data-theme="...">.
+ *  Tema aktif diatur admin lewat panel (lihat src/config/themes.ts).
  *
  *  Semua komponen memakai nama token di bawah dan token warna
  *  (bg-primary, text-ink, border-line, dst.), tanpa kode warna
