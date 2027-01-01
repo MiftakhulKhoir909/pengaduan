@@ -7,10 +7,10 @@
  */
 export const siteConfig = {
   // Nama, alamat, telepon, dan email diisi lewat .env.local
-  name: process.env.NEXT_PUBLIC_VILLAGE_NAME || "Desa Anda",
-  address: process.env.NEXT_PUBLIC_VILLAGE_ADDRESS || "Alamat kantor desa belum diisi",
-  phone: process.env.NEXT_PUBLIC_VILLAGE_PHONE || "",
-  email: process.env.NEXT_PUBLIC_VILLAGE_EMAIL || "",
+  name: process.env.NEXT_PUBLIC_VILLAGE_NAME || "Akamsi",
+  address: process.env.NEXT_PUBLIC_VILLAGE_ADDRESS || "Jl. Sendiri Aja ",
+  phone: process.env.NEXT_PUBLIC_VILLAGE_PHONE || "0823-6789-4567",
+  email: process.env.NEXT_PUBLIC_VILLAGE_EMAIL || "desa.akamsi@gmail.com",
   officeHours: "Senin sampai Jumat, 08.00 sampai 15.00 WIB",
 
   // ---------------------------------------------------------------- HERO
@@ -33,8 +33,8 @@ export const siteConfig = {
 
   // ---------------------------------------------------------------- PROFIL
   profile: [
-    "Tulis profil singkat desa di sini: letak wilayah, potensi desa, dan sejarah singkatnya.",
-    "Teks ini ada di src/config/site.ts. Ganti sesuai data desa yang sebenarnya.",
+    // "Tulis profil singkat desa di sini: letak wilayah, potensi desa, dan sejarah singkatnya.",
+    // "Teks ini ada di src/config/site.ts. Ganti sesuai data desa yang sebenarnya.",
   ],
   vision: "Mewujudkan desa yang mandiri, sejahtera, dan terbuka dalam melayani seluruh warga.",
   missions: [
@@ -68,13 +68,12 @@ export const siteConfig = {
   // photo: jalur foto di folder public, contoh "/images/perangkat/kades.jpg".
   // Kosongkan ("") untuk memakai inisial nama. Foto potret rasio 4:5 paling pas.
   officials: [
-    { role: "Kepala Desa", name: "Nama Kepala Desa", photo: "" },
-    { role: "Sekretaris Desa", name: "Nama Sekretaris Desa", photo: "" },
-    { role: "Kaur Keuangan", name: "Nama Kaur Keuangan", photo: "" },
-    { role: "Kaur Perencanaan", name: "Nama Kaur Perencanaan", photo: "" },
-    { role: "Kasi Pemerintahan", name: "Nama Kasi Pemerintahan", photo: "" },
-    { role: "Kasi Kesejahteraan", name: "Nama Kasi Kesejahteraan", photo: "" },
-    { role: "Kasi Pelayanan", name: "Nama Kasi Pelayanan", photo: "" },
+    { role: "Kepala Desa", name: "Pak Ifnu", photo: "/image/hijau.jpg" },
+    { role: "Sekretaris Desa", name: "Roni", photo: "/image/merah.jpg" },
+    { role: "Kaur Keuangan", name: "Khoir", photo: "/image/biru.jpg" },
+    { role: "Kaur Perencanaan", name: "Nuha", photo: "/image/kuning.jpg" },
+    { role: "Kasi Pemerintahan", name: "Rifa", photo: "/image/hitam.jpg" },
+    { role: "Kasi Kesejahteraan", name: "Fajar", photo: "/image/pink.jpg" },
   ],
 
   // ---------------------------------------------------------------- FOOTER
