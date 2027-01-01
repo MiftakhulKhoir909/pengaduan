@@ -14,13 +14,8 @@ export default function ProfileSection() {
       <div className="mt-8 grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:gap-12">
         {/* Kiri: profil, visi, misi */}
         <div>
-          <div className="max-w-prose space-y-3 text-base leading-relaxed text-ink/80">
-            {siteConfig.profile.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </div>
 
-          <div className="mt-7 grid gap-4 md:grid-cols-2">
+          <div className="grid gap-4 md:grid-cols-2">
             <article className="rounded-card border border-line bg-surface p-5">
               <div className="flex items-center gap-2 text-primary-hover">
                 <Eye className="size-4" aria-hidden="true" />
