@@ -264,7 +264,9 @@ export async function updateTheme(fd: FormData) {
       return fail("Mode tema tidak valid.");
     }
 
-    const { error } = await c.db.from("site_settings").upsert(
+    // Tulis lewat service role setelah cek admin di atas; tabel site_settings tidak
+    // membuka hak tulis langsung untuk role authenticated.
+    const { error } = await createAdminClient().from("site_settings").upsert(
       {
         key: "theme",
         value,

@@ -494,6 +494,9 @@ create table if not exists public.site_settings (
 
 alter table public.site_settings enable row level security;
 
+grant select, insert, update on public.site_settings to authenticated;
+grant all on public.site_settings to service_role;
+
 drop policy if exists "staf baca pengaturan situs" on public.site_settings;
 create policy "staf baca pengaturan situs" on public.site_settings
   for select to authenticated
