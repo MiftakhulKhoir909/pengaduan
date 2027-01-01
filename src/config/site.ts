@@ -72,8 +72,8 @@ export const siteConfig = {
     { role: "Sekretaris Desa", name: "Roni", photo: "/image/merah.jpg" },
     { role: "Kaur Keuangan", name: "Khoir", photo: "/image/biru.jpg" },
     { role: "Kaur Perencanaan", name: "Nuha", photo: "/image/kuning.jpg" },
-    { role: "Kasi Pemerintahan", name: "Rifa", photo: "/image/hitam.jpg" },
-    { role: "Kasi Kesejahteraan", name: "Fajar", photo: "/image/pink.jpg" },
+    { role: "Kasi Pemerintahan", name: "Rifa", photo: "/image/pink.jpg" },
+    { role: "Kasi Kesejahteraan", name: "Fajar", photo: "/image/hitam.jpg" },
   ],
 
   // ---------------------------------------------------------------- FOOTER
