@@ -74,6 +74,7 @@ export const siteConfig = {
     { role: "Kaur Perencanaan", name: "Nuha", photo: "/image/kuning.jpg" },
     { role: "Kasi Pemerintahan", name: "Rifa", photo: "/image/pink.jpg" },
     { role: "Kasi Kesejahteraan", name: "Fajar", photo: "/image/hitam.jpg" },
+    { role: "Kasi Keamanan", name: "Achsan", photo: "/image/putih.jpg" },
   ],
 
   // ---------------------------------------------------------------- FOOTER
